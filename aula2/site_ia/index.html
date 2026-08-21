@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP Motors — Concessionária Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="noise"></div>
+
+    <header>
+        <div class="logo-wrap">
+            <a href="">INDÚSTRIA 4.0</a>
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Carros</a>
+            <a href="#">Contato</a>
+        </nav>
+        <div class="header-cta">
+            <span class="status-dot"></span>
+            <span>3 disponíveis</span>
+        </div>
+    </header>
+
+    <main class="stage">
+
+        <!-- Fundo dinâmico por slide -->
+        <div class="bg-layers">
+            <div class="bg-layer active" data-slide="0"></div>
+            <div class="bg-layer" data-slide="1"></div>
+            <div class="bg-layer" data-slide="2"></div>
+        </div>
+
+        <!-- Número grande decorativo -->
+        <div class="big-number">
+            <span id="bigNum">01</span>
+        </div>
+
+        <!-- Lista de slides -->
+        <div class="list">
+
+            <div class="item active" data-index="0">
+                <div class="car-wrap">
+                    <div class="shadow-ground"></div>
+                    <img class="car-img" src="img/1.png" alt="Porsche 911 Turbo">
+                </div>
+                <div class="content">
+                    <span class="badge">Único Dono</span>
+                    <h2 class="car-name">911<br>Turbo</h2>
+                    <p class="desc">Motor 3.8L Biturbo com 640 cv. Zero a 100 km/h em 2,7 segundos. A perfeição alemã em sua forma mais pura.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 1.890.000</span>
+                        <button class="btn-more">Saiba Mais</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item" data-index="1">
+                <div class="car-wrap">
+                    <div class="shadow-ground"></div>
+                    <img class="car-img" src="img/2.png" alt="Ferrari">
+                </div>
+                <div class="content">
+                    <span class="badge">Conversível</span>
+                    <h2 class="car-name">Ferrari<br>Roma</h2>
+                    <p class="desc">V8 de 620 cv que transforma cada curva numa experiência sensorial. Elegância italiana sem concessões.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 3.200.000</span>
+                        <button class="btn-more">Saiba Mais</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item" data-index="2">
+                <div class="car-wrap">
+                    <div class="shadow-ground"></div>
+                    <img class="car-img" src="img/3.png" alt="Lamborghini">
+                </div>
+                <div class="content">
+                    <span class="badge">2021 · 12 mil km</span>
+                    <h2 class="car-name">Lambo<br>Urus</h2>
+                    <p class="desc">O SUV mais rápido do mundo. V8 de 650 cv com design que desafia a física e as convenções.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 2.750.000</span>
+                        <button class="btn-more">Saiba Mais</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Linha divisória horizontal -->
+        <div class="divider-line"></div>
+
+        <!-- Controles -->
+        <div class="controls">
+            <div class="progress-bar">
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="arrows">
+                <button id="prev" aria-label="Anterior">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="slide-count">
+                    <span id="current">01</span>
+                    <span class="sep">/</span>
+                    <span class="total">03</span>
+                </div>
+                <button id="next" aria-label="Próximo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dots">
+                <button class="dot active" data-dot="0"></button>
+                <button class="dot" data-dot="1"></button>
+                <button class="dot" data-dot="2"></button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
