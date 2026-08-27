@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Escola Virtual - Pré-Matrícula</title>
+</head>
+<body>
+
+    <h1 align="center">Escola Virtual</h1>
+    <h3 align="center">Formulário de Pré-Matrícula</h3>
+
+    <form action="#" method="post">
+        
+        <!-- Dados Pessoais -->
+        <fieldset>
+            <legend><b>Dados Pessoais:</b></legend>
+            <p>
+                <label for="nome">Nome do Aluno:</label>
+                <input type="text" id="nome" name="nome_aluno" size="40">
+            </p>
+            <p>
+                <label>Nascimento (dd/mm/aaaa):</label>
+                <input type="text" name="dia" size="2" maxlength="2"> /
+                <input type="text" name="mes" size="2" maxlength="2"> /
+                <input type="text" name="ano" size="4" maxlength="4">
+            </p>
+            <p>
+                <label for="mae">Nome da Mãe:</label>
+                <input type="text" id="mae" name="nome_mae" size="40">
+            </p>
+            <p>
+                <label for="pai">Nome do Pai:</label>
+                <input type="text" id="pai" name="nome_pai" size="40">
+            </p>
+            <p>
+                <label>Telefone: DDD (</label>
+                <input type="text" name="ddd" size="2" maxlength="2"> )
+                <label>Tel:</label>
+                <input type="text" name="telefone" size="10">
+                <label>Ramal:</label>
+                <input type="text" name="ramal" size="5">
+            </p>
+            <p>
+                <label for="email">E-Mail:</label>
+                <input type="text" id="email" name="email" size="40">
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Informações de Matrícula -->
+        <fieldset>
+            <legend><b>Informações de Matrícula:</b></legend>
+            
+            <table cellpadding="5">
+                <tr valign="top">
+                    <!-- Série -->
+                    <td>
+                        <label for="serie"><b>Série:</b></label><br>
+                        <select id="serie" name="serie">
+                            <option value="pre-escolar">Pré-escolar</option>
+                            <option value="1-ano">1º Ano</option>
+                            <option value="2-ano">2º Ano</option>
+                            <option value="3-ano">3º Ano</option>
+                        </select>
+                    </td>
+
+                    <!-- Turno -->
+                    <td>
+                        <b>Turno:</b><br>
+                        <input type="radio" id="manha" name="turno" value="manha">
+                        <label for="manha">Manhã</label><br>
+                        <input type="radio" id="tarde" name="turno" value="tarde">
+                        <label for="tarde">Tarde</label>
+                    </td>
+
+                    <!-- Atividades Extracurriculares -->
+                    <td>
+                        <b>Atividades Extracurriculares:</b><br>
+                        <input type="checkbox" id="informatica" name="atividades[]" value="informatica">
+                        <label for="informatica">Informática</label><br>
+                        
+                        <input type="checkbox" id="musica" name="atividades[]" value="musica">
+                        <label for="musica">Música</label><br>
+                        
+                        <input type="checkbox" id="balet" name="atividades[]" value="balet">
+                        <label for="balet">Balet</label><br>
+                        
+                        <input type="checkbox" id="pintura" name="atividades[]" value="pintura">
+                        <label for="pintura">Pintura</label><br>
+                        
+                        <input type="checkbox" id="judo" name="atividades[]" value="judo">
+                        <label for="judo">Judô</label><br>
+                        
+                        <input type="checkbox" id="futebol" name="atividades[]" value="futebol">
+                        <label for="futebol">Futebol</label>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+
+        <br>
+
+        <!-- Botões de Ação -->
+        <div align="center">
+            <input type="submit" value="Envia Formulário">
+            <input type="reset" value="Limpa Campos">
+        </div>
+
+    </form>
+
+</body>
+</html>
