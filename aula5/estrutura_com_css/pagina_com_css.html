@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Pré-Matrícula</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #16233f;
+            --navy-light: #1f3159;
+            --gray-bg: #eef1f5;
+            --gray-border: #d7dce3;
+            --success: #198754;
+            --error: #dc3545;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+        }
+
+        header {
+            background-color: var(--navy);
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        form {
+            background-color: #ffffff;
+        }
+
+        fieldset {
+            border: 2px solid var(--navy);
+            border-radius: 18px;
+            margin: 0 0 25px 0;
+            padding: 30px 25px 25px;
+            position: relative;
+        }
+
+        legend {
+            padding: 8px 18px;
+            margin-left: 10px;
+            background-color: var(--navy);
+            color: #ffffff;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        legend strong {
+            font-weight: bold;
+        }
+
+        .campo-grupo {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 18px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .campo label {
+            white-space: nowrap;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--navy);
+            font-size: 0.78rem;
+            letter-spacing: 0.3px;
+        }
+
+        .campo input {
+            border: 1px solid var(--gray-border);
+            background-color: var(--gray-bg);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .campo input::placeholder {
+            color: #9aa2ad;
+        }
+
+        /* CEP */
+        .cep-container {
+            position: relative;
+        }
+
+        .cep-status {
+            min-height: 18px;
+            font-size: 0.78rem;
+            margin-top: 2px;
+        }
+
+        .cep-status.sucesso {
+            color: var(--success);
+        }
+
+        .cep-status.erro {
+            color: var(--error);
+        }
+
+        .cep-status.consultando {
+            color: var(--navy);
+        }
+
+        .cep-valido {
+            border-color: var(--success) !important;
+        }
+
+        .cep-invalido {
+            border-color: var(--error) !important;
+        }
+
+        /* Campos preenchidos automaticamente pelo CEP */
+        .campo input.preenchido-cep {
+            background-color: #e7f5ec;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table td {
+            padding: 0 30px 0 0;
+            vertical-align: top;
+        }
+
+        table strong {
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--navy);
+            font-size: 0.78rem;
+            letter-spacing: 0.3px;
+        }
+
+        select {
+            border: 1px solid var(--gray-border);
+            background-color: var(--gray-bg);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #333;
+            width: 100%;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 6px;
+            accent-color: var(--navy);
+        }
+
+        table label {
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        /* Caixa condicional "Segunda Língua" */
+        .segunda-lingua {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border: 2px dashed var(--navy-light);
+            border-radius: 10px;
+            background-color: #eaf1fc;
+        }
+
+        .segunda-lingua.ativo {
+            display: block;
+        }
+
+        .segunda-lingua strong {
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--navy);
+            font-size: 0.78rem;
+            letter-spacing: 0.3px;
+        }
+
+        .segunda-lingua label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: normal;
+            text-transform: none;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .botoes {
+            text-align: center;
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .botoes input {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease,
+                background-color 0.15s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        input[type="submit"] {
+            background-color: var(--navy);
+            color: #ffffff;
+        }
+
+        input[type="submit"]:hover {
+            background-color: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        input[type="reset"] {
+            background-color: #ffffff;
+            color: var(--navy);
+            border: 1px solid var(--navy);
+            box-shadow: none;
+        }
+
+        input[type="reset"]:hover {
+            background-color: var(--navy);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        input[type="reset"]:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 700px) {
+            .campo-grupo {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            fieldset {
+                padding: 25px 18px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Escola Virtual</h1>
+    </header>
+
+    <main>
+
+        <h2>Formulário de Pré-Matrícula</h2>
+
+        <form id="formulario" action="" method="post">
+
+            <!-- DADOS PESSOAIS -->
+            <fieldset>
+
+                <legend>
+                    <strong>Dados Pessoais</strong>
+                </legend>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+                        <label for="nome_aluno">Nome do Aluno</label>
+                        <input
+                            type="text"
+                            id="nome_aluno"
+                            name="nome_aluno"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-Mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+                        <label for="nome_mae">Nome da Mãe</label>
+                        <input
+                            type="text"
+                            id="nome_mae"
+                            name="nome_mae"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="nome_pai">Nome do Pai</label>
+                        <input
+                            type="text"
+                            id="nome_pai"
+                            name="nome_pai"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+                        <label for="nascimento">Nascimento</label>
+                        <input
+                            type="date"
+                            id="nascimento"
+                            name="nascimento"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone</label>
+                        <input
+                            type="text"
+                            id="telefone"
+                            name="telefone"
+                            maxlength="15"
+                            placeholder="(61) 9 9999-9999"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+
+                        <label for="cpf">CPF</label>
+
+                        <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            maxlength="14"
+                            placeholder="000.000.000-00"
+                            inputmode="numeric"
+                            oninput="
+                                this.value = this.value
+                                    .replace(/[^0-9]/g, '')
+                                    .replace(/(\d{3})(\d)/, '$1.$2')
+                                    .replace(/(\d{3})(\d)/, '$1.$2')
+                                    .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+                            "
+                        >
+
+                    </div>
+
+                    <!-- CEP -->
+                    <div class="campo cep-container">
+
+                        <label for="cep">CEP</label>
+
+                        <input
+                            type="text"
+                            id="cep"
+                            name="cep"
+                            maxlength="9"
+                            placeholder="00000-000"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
+                            required
+                        >
+
+                        <div
+                            id="cep-status"
+                            class="cep-status"
+                            aria-live="polite"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- ENDEREÇO -->
+            <fieldset>
+
+                <legend>
+                    <strong>Endereço</strong>
+                </legend>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+
+                        <label for="logradouro">
+                            Logradouro
+                        </label>
+
+                        <input
+                            type="text"
+                            id="logradouro"
+                            name="logradouro"
+                            autocomplete="street-address"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="numero">
+                            Número
+                        </label>
+
+                        <input
+                            type="text"
+                            id="numero"
+                            name="numero"
+                            placeholder="Ex: 123"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+
+                        <label for="complemento">
+                            Complemento
+                        </label>
+
+                        <input
+                            type="text"
+                            id="complemento"
+                            name="complemento"
+                            placeholder="Apto, Bloco..."
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="bairro">
+                            Bairro
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bairro"
+                            name="bairro"
+                            autocomplete="address-level3"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="campo-grupo">
+
+                    <div class="campo">
+
+                        <label for="cidade">
+                            Cidade
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cidade"
+                            name="cidade"
+                            autocomplete="address-level2"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="estado">
+                            Estado
+                        </label>
+
+                        <input
+                            type="text"
+                            id="estado"
+                            name="estado"
+                            autocomplete="address-level1"
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="ibge">
+                            Código IBGE
+                        </label>
+
+                        <input
+                            type="text"
+                            id="ibge"
+                            name="ibge"
+                        >
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- INFORMAÇÕES DE MATRÍCULA -->
+            <fieldset>
+
+                <legend>
+                    <strong>Informações de Matrícula</strong>
+                </legend>
+
+                <table>
+
+                    <tr valign="top">
+
+                        <td>
+
+                            <strong>Série</strong>
+
+                            <select id="serie" name="serie">
+
+                                <option value="pre-escolar">
+                                    Pré-escolar
+                                </option>
+
+                                <option value="1ano">
+                                    1º ano
+                                </option>
+
+                                <option value="2ano">
+                                    2º ano
+                                </option>
+
+                                <option value="3ano">
+                                    3º ano
+                                </option>
+
+                                <option value="4ano">
+                                    4º ano
+                                </option>
+
+                                <option value="5ano">
+                                    5º ano
+                                </option>
+
+                            </select>
+
+
+                            <div
+                                class="segunda-lingua"
+                                id="segunda_lingua_box"
+                            >
+
+                                <strong>
+                                    Segunda Língua
+                                </strong>
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        name="segunda_lingua"
+                                        id="ingles"
+                                        value="ingles"
+                                    >
+
+                                    🇺🇸 Inglês
+
+                                </label>
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        name="segunda_lingua"
+                                        id="espanhol"
+                                        value="espanhol"
+                                    >
+
+                                    🇪🇸 Espanhol
+
+                                </label>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <strong>Turno</strong>
+
+                            <input
+                                type="radio"
+                                name="turno"
+                                id="manha"
+                                value="manha"
+                            >
+
+                            <label for="manha">
+                                Manhã
+                            </label>
+
+                            <br>
+
+                            <input
+                                type="radio"
+                                name="turno"
+                                id="tarde"
+                                value="tarde"
+                            >
+
+                            <label for="tarde">
+                                Tarde
+                            </label>
+
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                Atividades Extracurriculares
+                            </strong>
+
+                            <input
+                                type="checkbox"
+                                name="atividades"
+                                id="informatica"
+                                value="informatica"
+                            >
+
+                            <label for="informatica">
+                                Informática
+                            </label>
+
+                            <br>
+
+                            <input
+                                type="checkbox"
+                                name="atividades"
+                                id="musica"
+                                value="musica"
+                            >
+
+                            <label for="musica">
+                                Música
+                            </label>
+
+                            <br>
+
+                            <input
+                                type="checkbox"
+                                name="atividades"
+                                id="balet"
+                                value="balet"
+                            >
+
+                            <label for="balet">
+                                Balet
+                            </label>
+
+                            <br>
+
+                            <input
+                                type="checkbox"
+                                name="atividades"
+                                id="pintura"
+                                value="pintura"
+                            >
+
+                            <label for="pintura">
+                                Pintura
+                            </label>
+
+                            <br>
+
+                            <input
+                                type="checkbox"
+                                name="atividades"
+                                id="judo"
+                                value="judo"
+                            >
+
+                            <label for="judo">
+                                Judô
+                            </label>
+
+                            <br>
+
+                            <input
+                                type="checkbox"
+                                name="atividades"
+                                id="futebol"
+                                value="futebol"
+                            >
+
+                            <label for="futebol">
+                                Futebol
+                            </label>
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </fieldset>
+
+
+            <!-- BOTÕES -->
+            <div class="botoes">
+
+                <input
+                    type="submit"
+                    value="Enviar Formulário"
+                >
+
+                <input
+                    type="reset"
+                    value="Limpar Campos"
+                >
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <script>
+
+        /* =====================================================
+           SEGUNDA LÍNGUA
+           ===================================================== */
+
+        const serieSelect =
+            document.getElementById('serie');
+
+        const segundaLinguaBox =
+            document.getElementById('segunda_lingua_box');
+
+
+        function atualizarSegundaLingua() {
+
+            if (serieSelect.value === '5ano') {
+
+                segundaLinguaBox.classList.add('ativo');
+
+            } else {
+
+                segundaLinguaBox.classList.remove('ativo');
+
+            }
+
+        }
+
+
+        serieSelect.addEventListener(
+            'change',
+            atualizarSegundaLingua
+        );
+
+        atualizarSegundaLingua();
+
+
+        /* =====================================================
+           VERIFICAÇÃO DE CEP
+           ===================================================== */
+
+        const cepInput =
+            document.getElementById('cep');
+
+        const cepStatus =
+            document.getElementById('cep-status');
+
+        const logradouroInput =
+            document.getElementById('logradouro');
+
+        const bairroInput =
+            document.getElementById('bairro');
+
+        const cidadeInput =
+            document.getElementById('cidade');
+
+        const estadoInput =
+            document.getElementById('estado');
+
+        const ibgeInput =
+            document.getElementById('ibge');
+
+
+        /*
+         * Formata o CEP enquanto o usuário digita.
+         *
+         * Exemplo:
+         * 70040900
+         * vira
+         * 70040-900
+         */
+
+        cepInput.addEventListener('input', function () {
+
+            let cep = this.value
+                .replace(/\D/g, '')
+                .substring(0, 8);
+
+            if (cep.length > 5) {
+
+                cep =
+                    cep.substring(0, 5)
+                    + '-'
+                    + cep.substring(5);
+
+            }
+
+            this.value = cep;
+
+            /*
+             * Se o usuário alterar o CEP,
+             * removemos a validação anterior.
+             */
+
+            cepInput.classList.remove(
+                'cep-valido',
+                'cep-invalido'
+            );
+
+            cepStatus.textContent = '';
+            cepStatus.className = 'cep-status';
+
+            /*
+             * Se o CEP não tiver 8 números,
+             * limpamos os dados anteriormente encontrados.
+             */
+
+            if (cep.replace(/\D/g, '').length < 8) {
+
+                limparEndereco();
+
+            }
+
+        });
+
+
+        /*
+         * Quando o usuário termina de preencher
+         * o CEP, fazemos a consulta.
+         */
+
+        cepInput.addEventListener('blur', consultarCEP);
+
+
+        async function consultarCEP() {
+
+            const cep =
+                cepInput.value.replace(/\D/g, '');
+
+
+            /*
+             * CEP precisa ter exatamente 8 números.
+             */
+
+            if (cep.length === 0) {
+
+                return;
+
+            }
+
+
+            if (cep.length !== 8) {
+
+                mostrarErro(
+                    'CEP inválido. Digite 8 números.'
+                );
+
+                limparEndereco();
+
+                return;
+
+            }
+
+
+            /*
+             * Evita consultar CEPs claramente inválidos,
+             * como 00000-000.
+             */
+
+            if (/^(\d)\1{7}$/.test(cep)) {
+
+                mostrarErro(
+                    'CEP inválido.'
+                );
+
+                limparEndereco();
+
+                return;
+
+            }
+
+
+            /*
+             * Mostra que a consulta está acontecendo.
+             */
+
+            cepStatus.textContent =
+                'Consultando CEP...';
+
+            cepStatus.className =
+                'cep-status consultando';
+
+
+            try {
+
+                const resposta =
+                    await fetch(
+                        `https://viacep.com.br/ws/${cep}/json/`
+                    );
+
+
+                /*
+                 * Verifica se a requisição HTTP
+                 * foi concluída corretamente.
+                 */
+
+                if (!resposta.ok) {
+
+                    throw new Error(
+                        'Erro na comunicação com o serviço.'
+                    );
+
+                }
+
+
+                const dados =
+                    await resposta.json();
+
+
+                /*
+                 * ViaCEP retorna { erro: true }
+                 * quando o CEP não existe.
+                 */
+
+                if (dados.erro) {
+
+                    mostrarErro(
+                        'CEP não encontrado.'
+                    );
+
+                    limparEndereco();
+
+                    return;
+
+                }
+
+
+                /*
+                 * Preenche automaticamente
+                 * os dados encontrados.
+                 */
+
+                logradouroInput.value =
+                    dados.logradouro || '';
+
+                bairroInput.value =
+                    dados.bairro || '';
+
+                cidadeInput.value =
+                    dados.localidade || '';
+
+                estadoInput.value =
+                    dados.uf || '';
+
+                ibgeInput.value =
+                    dados.ibge || '';
+
+
+                /*
+                 * Destaca os campos preenchidos
+                 * automaticamente.
+                 */
+
+                marcarCamposDoCEP();
+
+
+                cepInput.classList.remove(
+                    'cep-invalido'
+                );
+
+                cepInput.classList.add(
+                    'cep-valido'
+                );
+
+
+                cepStatus.textContent =
+                    '✓ CEP encontrado com sucesso.';
+
+                cepStatus.className =
+                    'cep-status sucesso';
+
+
+            } catch (erro) {
+
+                console.error(
+                    'Erro ao consultar CEP:',
+                    erro
+                );
+
+
+                cepStatus.textContent =
+                    'Não foi possível consultar o CEP. Verifique sua conexão.';
+
+                cepStatus.className =
+                    'cep-status erro';
+
+
+                cepInput.classList.remove(
+                    'cep-valido'
+                );
+
+                cepInput.classList.add(
+                    'cep-invalido'
+                );
+
+            }
+
+        }
+
+
+        /*
+         * Mostra mensagem de erro.
+         */
+
+        function mostrarErro(mensagem) {
+
+            cepStatus.textContent =
+                '✕ ' + mensagem;
+
+            cepStatus.className =
+                'cep-status erro';
+
+            cepInput.classList.remove(
+                'cep-valido'
+            );
+
+            cepInput.classList.add(
+                'cep-invalido'
+            );
+
+        }
+
+
+        /*
+         * Limpa os dados do endereço
+         * quando o CEP é alterado ou inválido.
+         */
+
+        function limparEndereco() {
+
+            logradouroInput.value = '';
+            bairroInput.value = '';
+            cidadeInput.value = '';
+            estadoInput.value = '';
+            ibgeInput.value = '';
+
+            removerMarcacaoCamposCEP();
+
+        }
+
+
+        /*
+         * Adiciona uma aparência diferente
+         * aos campos preenchidos pelo CEP.
+         */
+
+        function marcarCamposDoCEP() {
+
+            logradouroInput.classList.add(
+                'preenchido-cep'
+            );
+
+            bairroInput.classList.add(
+                'preenchido-cep'
+            );
+
+            cidadeInput.classList.add(
+                'preenchido-cep'
+            );
+
+            estadoInput.classList.add(
+                'preenchido-cep'
+            );
+
+            ibgeInput.classList.add(
+                'preenchido-cep'
+            );
+
+        }
+
+
+        function removerMarcacaoCamposCEP() {
+
+            logradouroInput.classList.remove(
+                'preenchido-cep'
+            );
+
+            bairroInput.classList.remove(
+                'preenchido-cep'
+            );
+
+            cidadeInput.classList.remove(
+                'preenchido-cep'
+            );
+
+            estadoInput.classList.remove(
+                'preenchido-cep'
+            );
+
+            ibgeInput.classList.remove(
+                'preenchido-cep'
+            );
+
+        }
+
+
+        /* =====================================================
+           VALIDAÇÃO DO FORMULÁRIO
+           ===================================================== */
+
+        const formulario =
+            document.getElementById('formulario');
+
+
+        formulario.addEventListener(
+            'submit',
+            function (event) {
+
+                const cep =
+                    cepInput.value.replace(/\D/g, '');
+
+
+                /*
+                 * Impede o envio se o CEP não tiver
+                 * sido validado corretamente.
+                 */
+
+                if (cep.length !== 8) {
+
+                    event.preventDefault();
+
+                    mostrarErro(
+                        'Digite um CEP válido antes de enviar o formulário.'
+                    );
+
+                    cepInput.focus();
+
+                    return;
+
+                }
+
+
+                /*
+                 * Se não houver cidade/UF preenchida,
+                 * significa que a consulta não foi concluída.
+                 */
+
+                if (
+                    cidadeInput.value.trim() === '' ||
+                    estadoInput.value.trim() === ''
+                ) {
+
+                    event.preventDefault();
+
+                    mostrarErro(
+                        'Consulte um CEP válido antes de enviar o formulário.'
+                    );
+
+                    cepInput.focus();
+
+                    return;
+
+                }
+
+            }
+        );
+
+
+        /*
+         * Limpa o estado visual quando o botão
+         * "Limpar Campos" é utilizado.
+         */
+
+        formulario.addEventListener(
+            'reset',
+            function () {
+
+                setTimeout(function () {
+
+                    cepInput.classList.remove(
+                        'cep-valido',
+                        'cep-invalido'
+                    );
+
+                    cepStatus.textContent = '';
+
+                    cepStatus.className =
+                        'cep-status';
+
+                    removerMarcacaoCamposCEP();
+
+                }, 0);
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
